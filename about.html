@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Loanwise</title>
+  <style>
+    :root { --ink:#17233a; --muted:#66728a; --line:#e1e7ef; --navy:#10274c; --blue:#2473d8; --green:#0c8a62; }
+    * { box-sizing:border-box; } body { margin:0; min-height:100vh; color:var(--ink); background:#f5f8fc; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .shell { max-width:960px; margin:auto; padding:42px 24px 56px; } header { display:flex; justify-content:space-between; align-items:center; margin-bottom:74px; }
+    .brand { color:var(--navy); font-size:20px; font-weight:800; letter-spacing:-.5px; } .brand span { color:var(--blue); }
+    .back { color:var(--navy); text-decoration:none; font-size:14px; font-weight:700; } .back:hover { color:var(--blue); }
+    .hero { max-width:660px; margin:0 auto 44px; text-align:center; } h1 { margin:0 0 14px; color:var(--navy); font-size:clamp(34px,6vw,54px); line-height:1.05; letter-spacing:-2px; }
+    .hero p { margin:0; color:var(--muted); font-size:17px; line-height:1.6; }
+    .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:24px; } .card { padding:30px; background:white; border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 28px rgba(31,55,90,.06); }
+    h2 { margin:0 0 12px; color:var(--navy); font-size:21px; letter-spacing:-.4px; } .card p { color:#53627a; line-height:1.65; margin:0 0 16px; } .card p:last-child { margin-bottom:0; }
+    .contact { background:linear-gradient(145deg,#102d57,#153f75); border:0; color:white; } .contact h2 { color:white; } .contact p { color:#c3d4ee; }
+    .contact-item { display:block; padding:15px 0; color:#fff; text-decoration:none; border-top:1px solid rgba(255,255,255,.16); font-weight:750; font-size:17px; } .contact-item:first-of-type { margin-top:20px; } .contact-item span { display:block; color:#9db9df; margin-bottom:5px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .contact-item:hover { color:#7ae1bf; } .cta { display:inline-block; margin-top:28px; padding:13px 17px; border-radius:9px; background:var(--blue); color:#fff; font-size:14px; font-weight:800; text-decoration:none; } .cta:hover { background:#1764c5; }
+    @media(max-width:650px) { .shell { padding:26px 16px; } header { margin-bottom:55px; } .grid { grid-template-columns:1fr; } .card { padding:24px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand">loan<span>wise</span></div><a class="back" href="index.html">← Calculator</a></header>
+    <section class="hero"><h1>Clear loan estimates, made simple.</h1><p>Loanwise helps you understand how monthly interest affects a loan, so you can plan repayments with more confidence.</p></section>
+    <section class="grid">
+      <article class="card"><h2>About Loanwise</h2><p>Our calculator gives you a straightforward view of estimated monthly repayments, total interest, and your reducing loan balance over time.</p><p>Enter the figures from your loan offer to review a repayment schedule before making financial decisions. Figures are estimates and should be confirmed with your lender.</p><a class="cta" href="index.html">Use the calculator</a></article>
+      <aside class="card contact"><h2>Get in touch</h2><p>Questions about using the calculator? Contact us using any of the details below.</p><a class="contact-item" href="tel:08039177426"><span>Phone</span>08039177426</a><a class="contact-item" href="tel:080loanwise"><span>Loanwise line</span>080loanwise</a><a class="contact-item" href="mailto:cuee005@gmail.com"><span>Email</span>cuee005@gmail.com</a></aside>
+    </section>
+  </main>
+</body>
+</html>

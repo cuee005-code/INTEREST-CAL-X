@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loan Interest Calculator</title>
+  <style>
+    :root { --ink:#17233a; --muted:#66728a; --line:#e1e7ef; --navy:#10274c; --blue:#2473d8; --sky:#eaf3ff; --green:#0c8a62; --paper:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:#f5f8fc; }
+    .shell { max-width:1160px; margin:auto; padding:42px 24px 56px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; }
+    .brand { font-size:20px; font-weight:800; letter-spacing:-.5px; color:var(--navy); }
+    .brand span { color:var(--blue); }
+    .head-right { display:flex; align-items:center; gap:16px; } .nav-link { color:var(--navy); font-size:14px; font-weight:700; text-decoration:none; } .nav-link:hover { color:var(--blue); }
+    .badge { color:var(--green); background:#e5f8f0; padding:7px 11px; border-radius:999px; font-size:12px; font-weight:700; }
+    h1 { max-width:650px; margin:0 auto 10px; text-align:center; font-size:clamp(30px,5vw,48px); letter-spacing:-1.8px; line-height:1.08; color:var(--navy); }
+    .intro { max-width:600px; margin:0 auto 34px; color:var(--muted); text-align:center; font-size:16px; line-height:1.55; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr); gap:24px; align-items:start; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 28px rgba(31,55,90,.06); }
+    .form-card { padding:28px; }
+    h2 { margin:0 0 6px; font-size:20px; letter-spacing:-.4px; color:var(--navy); }
+    .sub { margin:0 0 25px; color:var(--muted); font-size:14px; }
+    .upload { position:relative; display:flex; align-items:center; gap:14px; min-height:80px; padding:15px; border:1.5px dashed #9dbbe1; border-radius:12px; background:#f7fbff; cursor:pointer; margin-bottom:25px; }
+    .upload:hover { border-color:var(--blue); background:#f0f7ff; }
+    .upload input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+    .upload-icon { width:42px; height:42px; flex:0 0 42px; border-radius:10px; display:grid; place-items:center; background:#dcecff; color:var(--blue); font-size:22px; }
+    .upload strong, .upload small { display:block; } .upload strong { font-size:14px; } .upload small { margin-top:3px; color:var(--muted); font-size:12px; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    label { display:block; font-size:13px; color:#40516d; font-weight:700; margin-bottom:7px; }
+    .input-wrap { position:relative; } .prefix, .suffix { position:absolute; top:50%; transform:translateY(-50%); color:#71809a; font-size:14px; pointer-events:none; }
+    .prefix { left:13px; } .suffix { right:13px; }
+    input[type=number] { width:100%; appearance:textfield; border:1px solid #cfd8e6; border-radius:9px; padding:12px; color:var(--ink); background:#fff; font:inherit; outline:none; transition:.18s; }
+    .prefix + input { padding-left:31px; } .suffix ~ input { padding-right:48px; }
+    input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(36,115,216,.14); }
+    .field-note { margin:6px 0 0; color:#8190a8; font-size:11px; }
+    .full { grid-column:1/-1; }
+    button { width:100%; margin-top:26px; border:0; border-radius:10px; padding:14px 16px; color:#fff; background:var(--blue); font:inherit; font-weight:800; cursor:pointer; box-shadow:0 6px 14px rgba(36,115,216,.2); transition:.18s; }
+    button:hover { background:#1764c5; transform:translateY(-1px); }
+    .results { padding:28px; background:linear-gradient(145deg,#102d57,#153f75); color:#fff; overflow:hidden; }
+    .results h2 { color:#fff; } .results .sub { color:#bcd0ed; margin-bottom:24px; }
+    .metric { padding:18px 0; border-top:1px solid rgba(255,255,255,.16); } .metric:first-of-type { border-top:0; padding-top:0; }
+    .metric-label { color:#b6c9e6; display:block; font-size:13px; margin-bottom:6px; } .metric-value { display:block; font-size:27px; line-height:1.05; font-weight:800; letter-spacing:-1px; }
+    .metric.primary { margin-top:12px; padding:20px; border:0; border-radius:12px; background:rgba(255,255,255,.12); } .metric.primary .metric-value { color:#77dcba; font-size:34px; }
+    .schedule { margin-top:24px; overflow:hidden; } .schedule .card { overflow:hidden; }
+    .schedule-head { display:flex; justify-content:space-between; align-items:end; padding:22px 24px 17px; } .schedule-head p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    .table-wrap { max-height:355px; overflow:auto; border-top:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; font-size:13px; } th { position:sticky; top:0; z-index:1; background:#f7f9fc; color:#64738c; text-align:left; font-size:11px; letter-spacing:.05em; text-transform:uppercase; } th,td { padding:13px 24px; border-bottom:1px solid #edf0f5; } td:nth-child(n+2), th:nth-child(n+2) { text-align:right; } tbody tr:last-child td { border-bottom:0; }
+    .notice { display:none; margin-top:12px; color:#b42318; font-size:13px; }
+    @media (max-width:760px) { .shell { padding:25px 16px; } header { margin-bottom:28px; } .workspace { grid-template-columns:1fr; } .fields { grid-template-columns:1fr; } .full { grid-column:auto; } .results { order:-1; } th,td { padding:12px 14px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand">loan<span>wise</span></div><div class="head-right"><a class="nav-link" href="about.html">About &amp; contact</a><div class="badge">Monthly calculator</div></div></header>
+    <h1>See exactly what your loan will cost.</h1>
+    <p class="intro">Estimate interest accrued over time, your monthly repayment, and the total amount payable—before you commit.</p>
+    <section class="workspace">
+      <form class="card form-card" id="loanForm">
+        <h2>Your loan details</h2><p class="sub">Enter the terms from your bank or loan offer.</p>
+        <label class="upload" id="uploadBox"><input type="file" id="document" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" /><span class="upload-icon">↑</span><span><strong id="uploadTitle">Upload bank document</strong><small id="uploadHint">Optional · PDF, image or document</small></span></label>
+        <div class="fields">
+          <div class="full"><label for="amount">Loan amount</label><div class="input-wrap"><span class="prefix">₦</span><input id="amount" type="number" min="1" step="1000" value="1000000" required /></div></div>
+          <div><label for="rate">Monthly interest rate</label><div class="input-wrap"><span class="suffix">% / mo</span><input id="rate" type="number" min="0" step="0.01" value="2.5" required /></div><p class="field-note">Use the monthly rate stated by your lender.</p></div>
+          <div><label for="months">Repayment period</label><div class="input-wrap"><span class="suffix">months</span><input id="months" type="number" min="1" step="1" value="12" required /></div><p class="field-note">Number of monthly repayments.</p></div>
+        </div>
+        <p class="notice" id="notice">Please enter valid loan details.</p>
+        <button type="submit">Calculate repayment plan</button>
+      </form>
+      <aside class="card results">
+        <h2>Your estimate</h2><p class="sub">Based on reducing-balance monthly interest.</p>
+        <div class="metric primary"><span class="metric-label">Estimated monthly repayment</span><span class="metric-value" id="monthlyPayment">₦0.00</span></div>
+        <div class="metric"><span class="metric-label">Total interest accrued</span><span class="metric-value" id="totalInterest">₦0.00</span></div>
+        <div class="metric"><span class="metric-label">Total amount payable</span><span class="metric-value" id="totalPayable">₦0.00</span></div>
+      </aside>
+    </section>
+    <section class="schedule"><div class="card"><div class="schedule-head"><div><h2>Monthly repayment schedule</h2><p>How each payment is split between interest and principal.</p></div></div><div class="table-wrap"><table><thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead><tbody id="scheduleBody"></tbody></table></div></div></section>
+  </main>
+  <script>
+    const money = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', minimumFractionDigits: 2 });
+    const form = document.querySelector('#loanForm');
+    const get = id => Number(document.querySelector(id).value);
+    function calculate() {
+      const principal = get('#amount'), monthlyRate = get('#rate') / 100, months = Math.round(get('#months'));
+      const notice = document.querySelector('#notice');
+      if (!(principal > 0 && monthlyRate >= 0 && months > 0)) { notice.style.display = 'block'; return; }
+      notice.style.display = 'none';
+      const payment = monthlyRate === 0 ? principal / months : principal * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+      let balance = principal, totalInterest = 0, rows = '';
+      for (let month = 1; month <= months; month++) {
+        const interest = balance * monthlyRate;
+        let paidPrincipal = payment - interest;
+        if (month === months || paidPrincipal > balance) paidPrincipal = balance;
+        const actualPayment = paidPrincipal + interest;
+        balance = Math.max(0, balance - paidPrincipal); totalInterest += interest;
+        rows += `<tr><td>${month}</td><td>${money.format(actualPayment)}</td><td>${money.format(interest)}</td><td>${money.format(paidPrincipal)}</td><td>${money.format(balance)}</td></tr>`;
+      }
+      document.querySelector('#monthlyPayment').textContent = money.format(payment);
+      document.querySelector('#totalInterest').textContent = money.format(totalInterest);
+      document.querySelector('#totalPayable').textContent = money.format(principal + totalInterest);
+      document.querySelector('#scheduleBody').innerHTML = rows;
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
+    document.querySelector('#document').addEventListener('change', event => { const file = event.target.files[0]; if (file) { document.querySelector('#uploadTitle').textContent = file.name; document.querySelector('#uploadHint').textContent = 'Document attached — details are not read automatically.'; } });
+    calculate();
+  </script>
+</body>
+</html>
